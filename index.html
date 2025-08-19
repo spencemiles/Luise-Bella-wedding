@@ -1,0 +1,3445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amani & Zuri — Wedding Demo</title>
+    <meta name="description" content="Experience the future of wedding websites with our interactive demo featuring RSVP, guest camera, live gallery, and more.">
+    <meta property="og:title" content="Amani & Zuri — Wedding Demo">
+    <meta property="og:description" content="Modern Kenyan luxury wedding platform with interactive features">
+    <meta property="og:type" content="website">
+    <style>
+        /* CSS Variables for Theming */
+        :root {
+            /* Dark Theme (Default) */
+            --bg: #0f0f12;
+            --surface: rgba(255, 255, 255, 0.12);
+            --primary: #D4A373;
+            --accent: #A8C1A5;
+            --blush: #FDE3E3;
+            --text: #f5f5f5;
+            --muted: #b6b6b6;
+            --success: #5dd39e;
+            --danger: #ff6b6b;
+            --shadow: rgba(0, 0, 0, 0.25);
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --nav-height: 70px;
+            --mobile-nav-height: 80px;
+            --section-spacing: 4rem;
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        .theme-light {
+            --bg: #f8f9fa;
+            --surface: #ffffff;
+            --text: #222;
+            --muted: #6c757d;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --card-bg: #ffffff;
+        }
+
+        /* Base Styles & Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--nav-height);
+        }
+
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 16px;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: ui-serif, Georgia, "Times New Roman", serif;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            opacity: 0.8;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            padding: var(--section-spacing) 0;
+            scroll-margin-top: var(--nav-height);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--primary);
+            color: var(--bg);
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px var(--shadow);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--bg);
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px var(--shadow);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px var(--shadow);
+        }
+
+        .glass {
+            background: var(--surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .text-muted {
+            color: var(--muted);
+        }
+
+        .mt-1 { margin-top: 0.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mt-3 { margin-top: 1.5rem; }
+        .mt-4 { margin-top: 2rem; }
+        .mb-1 { margin-bottom: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+        .mb-4 { margin-bottom: 2rem; }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Skip Link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary);
+            color: var(--bg);
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-height);
+            background: var(--surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 4px 12px var(--shadow);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            padding: 0 1.5rem;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: ui-serif, Georgia, "Times New Roman", serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-link svg {
+            width: 20px;
+            height: 20px;
+            margin-bottom: 0.25rem;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-link:hover svg, .nav-link.active svg {
+            fill: var(--primary);
+        }
+
+        .nav-link span {
+            font-size: 0.875rem;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .theme-toggle svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--text);
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: var(--mobile-nav-height);
+            background: var(--surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 -4px 12px var(--shadow);
+            z-index: 1000;
+            display: none;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        .mobile-nav-menu {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            list-style: none;
+            height: 100%;
+            padding: 0 1rem;
+        }
+
+        .mobile-nav-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text);
+            font-size: 0.75rem;
+            padding: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .mobile-nav-link svg {
+            width: 24px;
+            height: 24px;
+            margin-bottom: 0.25rem;
+            transition: var(--transition);
+        }
+
+        .mobile-nav-link:hover, .mobile-nav-link.active {
+            color: var(--primary);
+        }
+
+        .mobile-nav-link:hover svg, .mobile-nav-link.active svg {
+            fill: var(--primary);
+        }
+
+       /* Hero Section */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: calc(var(--nav-height) + 2rem) 1.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background image + gradient overlay */
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(135deg, rgba(0,0,0,0.6) 0%, rgba(26,26,36,0.8) 100%),
+        url("https://www.photojaanic.com/blog/wp-content/uploads/sites/2/2017/10/pre-wedding-photography-photojaanic-1.jpg");
+    background-size: cover;
+    background-position: center;
+    z-index: -2;
+}
+
+/* Decorative wave at bottom */
+.hero-wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 20%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z' fill='%23D4A373' fill-opacity='0.15'/%3E%3C/svg%3E");
+    background-size: cover;
+    background-repeat: no-repeat;
+    z-index: -1;
+    animation: waveAnimation 10s ease-in-out infinite;
+}
+
+@keyframes waveAnimation {
+    0%, 100% { transform: translateY(0) scaleY(1); }
+    50% { transform: translateY(-10px) scaleY(1.05); }
+}
+
+.hero-content {
+    max-width: 800px;
+    z-index: 1;
+    color: #fff; /* Make text visible on dark bg */
+}
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            color: var(--muted);
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        .countdown-ribbon {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--primary);
+            color: var(--bg);
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .countdown-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 60px;
+        }
+
+        .countdown-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .countdown-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        /* Event Details */
+        .event-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .event-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .event-icon {
+            margin-bottom: 1rem;
+            align-self: flex-start;
+        }
+
+        .event-icon svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--primary);
+        }
+
+        .event-details {
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .event-detail {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .event-detail svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--primary);
+            margin-right: 0.5rem;
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+        }
+
+        .map-placeholder {
+            height: 200px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg);
+            font-weight: 600;
+            margin: 1.5rem 0;
+        }
+
+        .accordion {
+            margin-top: 2rem;
+        }
+
+        .accordion-item {
+            margin-bottom: 1rem;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            background-color: var(--card-bg);
+            padding: 1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .accordion-header:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .accordion-header svg {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-content {
+            background-color: var(--card-bg);
+            padding: 0 1rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-header svg {
+            transform: rotate(180deg);
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 300px;
+            padding: 1rem;
+        }
+
+        /* RSVP Form */
+        .rsvp-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            color: var(--text);
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .theme-light .form-control {
+            border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.2);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-hint {
+            font-size: 0.875rem;
+            color: var(--muted);
+            margin-top: 0.25rem;
+        }
+
+        .form-error {
+            color: var(--danger);
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .form-control.error {
+            border-color: var(--danger);
+        }
+
+        .form-control.error + .form-error {
+            display: block;
+        }
+
+        /* Capture Section */
+        .camera-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .camera-placeholder {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+            border-radius: var(--border-radius);
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg);
+            font-weight: 600;
+            margin: 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .camera-frame {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .camera-monogram {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            font-family: ui-serif, Georgia, "Times New Roman", serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Gallery Sections */
+        .gallery-controls {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            gap: 1rem;
+        }
+
+        .gallery-filter {
+            padding: 0.5rem 1rem;
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .theme-light .gallery-filter {
+            border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1rem;
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            position: relative;
+            background-color: var(--card-bg);
+            transition: var(--transition);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .masonry-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px var(--shadow);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .gallery-item-actions {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .like-btn {
+            background: none;
+            border: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .like-btn svg {
+            width: 20px;
+            height: 20px;
+            transition: var(--transition);
+        }
+
+        .like-btn.liked svg {
+            fill: var(--danger);
+            animation: pop 0.3s ease;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        .report-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .report-btn:hover {
+            opacity: 1;
+        }
+
+        .report-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .gallery-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .theme-light .gallery-tabs {
+            border-bottom-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-tab {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .gallery-tab:after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-tab.active {
+            color: var(--primary);
+        }
+
+        .gallery-tab.active:after {
+            transform: scaleX(1);
+        }
+
+        .pro-gallery {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .pro-item {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            position: relative;
+            background-color: var(--card-bg);
+            transition: var(--transition);
+        }
+
+        .pro-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px var(--shadow);
+        }
+
+        .pro-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .pro-caption {
+            padding: 1rem;
+            font-weight: 600;
+        }
+
+        .video-placeholder {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .play-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--primary);
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Wishes Section */
+        .wishes-form {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        .wishes-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .wish-card {
+            position: relative;
+        }
+
+        .wish-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .wish-name {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .wish-time {
+            font-size: 0.875rem;
+            color: var(--muted);
+        }
+
+        .wish-message {
+            margin-bottom: 1rem;
+        }
+
+        .wish-reactions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .reaction-btn {
+            background: none;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.875rem;
+        }
+
+        .reaction-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .reaction-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .wishes-sort {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+
+        /* About & Trust */
+        .trust-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .trust-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .trust-icon {
+            margin-bottom: 1rem;
+        }
+
+        .trust-icon svg {
+            width: 48px;
+            height: 48px;
+            fill: var(--primary);
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--card-bg);
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--surface);
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .social-link:hover svg {
+            fill: var(--bg);
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--text);
+            transition: var(--transition);
+        }
+
+        .copyright {
+            color: var(--muted);
+            font-size: 0.875rem;
+        }
+
+        /* Modals & Toasts */
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal-backdrop.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background-color: var(--bg);
+            border-radius: var(--border-radius);
+            max-width: 90%;
+            max-height: 90%;
+            overflow: hidden;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-backdrop.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .modal-close svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        .modal-content {
+            padding: 2rem;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 70vh;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .lightbox-prev {
+            left: 1rem;
+        }
+
+        .lightbox-next {
+            right: 1rem;
+        }
+
+        .lightbox-nav svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .toast-container {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .toast {
+            background-color: var(--surface);
+            color: var(--text);
+            padding: 1rem 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 15px var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transform: translateX(100%);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--danger);
+        }
+
+        .toast-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .toast.success .toast-icon svg {
+            fill: var(--success);
+        }
+
+        .toast.error .toast-icon svg {
+            fill: var(--danger);
+        }
+
+        .toast-message {
+            flex-grow: 1;
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .toast-close:hover {
+            opacity: 1;
+        }
+
+        .toast-close svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--text);
+        }
+
+        /* Admin Panel */
+        .admin-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px var(--shadow);
+            z-index: 900;
+            transition: var(--transition);
+        }
+
+        .admin-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .admin-toggle svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .admin-panel {
+            position: fixed;
+            bottom: 6rem;
+            right: 2rem;
+            background-color: var(--surface);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px var(--shadow);
+            z-index: 900;
+            transform: scale(0);
+            transform-origin: bottom right;
+            transition: transform 0.3s ease;
+            width: 250px;
+        }
+
+        .admin-panel.active {
+            transform: scale(1);
+        }
+
+        .admin-title {
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+
+        .admin-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .admin-btn {
+            padding: 0.75rem;
+            background-color: var(--card-bg);
+            border: none;
+            border-radius: var(--border-radius);
+            color: var(--text);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: left;
+        }
+
+        .admin-btn:hover {
+            background-color: var(--primary);
+            color: var(--bg);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease both;
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease both;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Media Queries */
+        @media (min-width: 480px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-title {
+                font-size: 4rem;
+            }
+            
+            .masonry-grid {
+                column-count: 2;
+            }
+            
+            .pro-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 768px) {
+            body {
+                font-size: 18px;
+            }
+            
+            h1 {
+                font-size: 3.5rem;
+            }
+            
+            h2 {
+                font-size: 2.5rem;
+            }
+            
+            .mobile-nav {
+                display: none;
+            }
+            
+            .event-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .masonry-grid {
+                column-count: 3;
+            }
+            
+            .pro-gallery {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .wishes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .trust-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .masonry-grid {
+                column-count: 4;
+            }
+            
+            .pro-gallery {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 767px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .mobile-nav {
+                display: block;
+            }
+            
+            .hero {
+                padding-bottom: calc(var(--mobile-nav-height) + 2rem);
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .countdown-timer {
+                flex-wrap: wrap;
+            }
+            
+            .countdown-unit {
+                min-width: 45px;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+            
+            .toast-container {
+                bottom: calc(var(--mobile-nav-height) + 1rem);
+                right: 0.5rem;
+                left: 0.5rem;
+            }
+            
+            .toast {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="theme-dark">
+    <a href="#home" class="skip-link">Skip to content</a>
+
+    <!-- Navigation -->
+    <nav aria-label="Primary">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">L&B</a>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">
+                    <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                    <span>Home</span>
+                </a></li>
+                <li><a href="#rsvp" class="nav-link">
+                    <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+                    <span>RSVP</span>
+                </a></li>
+                <li><a href="#capture" class="nav-link">
+                    <svg viewBox="0 0 24 24"><path d="M12 15.2C13.767 15.2 15.2 13.767 15.2 12C15.2 10.233 13.767 8.8 12 8.8C10.233 8.8 8.8 10.233 8.8 12C8.8 13.767 10.233 15.2 12 15.2ZM9 2L7.17 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4H16.83L15 2H9ZM12 17C9.24 17 7 14.76 7 12C7 9.24 9.24 7 12 7C14.76 7 17 9.24 17 12C17 14.76 14.76 17 12 17Z"/></svg>
+                    <span>Capture</span>
+                </a></li>
+                <li><a href="#live" class="nav-link">
+                    <svg viewBox="0 0 24 24"><path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"/></svg>
+                    <span>Live Gallery</span>
+                </a></li>
+                <li><a href="#pro" class="nav-link">
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <span>Pro Gallery</span>
+                </a></li>
+                <li><a href="#wishes" class="nav-link">
+                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    <span>Wishes</span>
+                </a></li>
+                <li><a href="#about" class="nav-link">
+                    <svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+                    <span>About</span>
+                </a></li>
+            </ul>
+            <button class="theme-toggle" aria-label="Toggle dark/light mode">
+                <svg class="moon-icon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg>
+                <svg class="sun-icon hidden" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM6.34 5.16l-1.42 1.42c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.42-1.42c.39-.39.39-1.02 0-1.41a.9959.9959 0 0 0-1.41 0zm13.08 12.42l1.42 1.42c.39.39 1.02.39 1.41 0 .39-.39.39-1.02 0-1.41l-1.42-1.42c-.39-.39-1.02-.39-1.41 0a.9959.9959 0 0 0 0 1.41zM5.16 17.66l1.42-1.42c.39-.39.39-1.02 0-1.41a.9959.9959 0 0 0-1.41 0l-1.42 1.42c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0zm12.42-13.08l1.42-1.42c.39-.39.39-1.02 0-1.41a.9959.9959 0 0 0-1.41 0l-1.42 1.42c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0z"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+        <ul class="mobile-nav-menu">
+            <li><a href="#home" class="mobile-nav-link active">
+                <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                <span>Home</span>
+            </a></li>
+            <li><a href="#rsvp" class="mobile-nav-link">
+                <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+                <span>RSVP</span>
+            </a></li>
+            <li><a href="#capture" class="mobile-nav-link">
+                <svg viewBox="0 0 24 24"><path d="M12 15.2C13.767 15.2 15.2 13.767 15.2 12C15.2 10.233 13.767 8.8 12 8.8C10.233 8.8 8.8 10.233 8.8 12C8.8 13.767 10.233 15.2 12 15.2ZM9 2L7.17 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4H16.83L15 2H9ZM12 17C9.24 17 7 14.76 7 12C7 9.24 9.24 7 12 7C14.76 7 17 9.24 17 12C17 14.76 14.76 17 12 17Z"/></svg>
+                <span>Capture</span>
+            </a></li>
+            <li><a href="#live" class="mobile-nav-link">
+                <svg viewBox="0 0 24 24"><path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z"/></svg>
+                <span>Gallery</span>
+            </a></li>
+            <li><a href="#wishes" class="mobile-nav-link">
+                <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                <span>Wishes</span>
+            </a></li>
+        </ul>
+    </div>
+
+    <main id="home">
+        <!-- Hero Section -->
+        <header class="hero section" role="banner">
+            <div class="hero-bg"></div>
+            <div class="hero-wave"></div>
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title fade-in-up">Luise  & Bella</h1>
+                    <p class="hero-subtitle fade-in-up">Karibu fam — join us to celebrate love, laughter, and legacy. Sasa watu wangu, make your RSVP then drop your best snaps on the Live Wall.</p>
+                    <div class="hero-cta fade-in-up">
+                        <a href="#rsvp" class="btn">RSVP Now</a>
+                        <a href="#live" class="btn btn-outline">View Live Moments</a>
+                    </div>
+                </div>
+            </div>
+            <a href="#details" class="scroll-cue" aria-label="Scroll to next section">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="var(--primary)">
+                    <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+                </svg>
+            </a>
+            <div class="countdown-ribbon">
+                <div>Saturday, December 20, 2025, 11:00 AM, Nairobi</div>
+                <div class="countdown-timer">
+                    <div class="countdown-unit">
+                        <span class="countdown-value" id="days">00</span>
+                        <span class="countdown-label">Days</span>
+                    </div>
+                    <div class="countdown-unit">
+                        <span class="countdown-value" id="hours">00</span>
+                        <span class="countdown-label">Hours</span>
+                    </div>
+                    <div class="countdown-unit">
+                        <span class="countdown-value" id="minutes">00</span>
+                        <span class="countdown-label">Minutes</span>
+                    </div>
+                    <div class="countdown-unit">
+                        <span class="countdown-value" id="seconds">00</span>
+                        <span class="countdown-label">Seconds</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Event Details Section -->
+        <section id="details" class="section" aria-labelledby="details-title">
+            <div class="container">
+                <div class="section-title">
+                    <h2 id="details-title">The Celebration</h2>
+                    <p class="text-muted">Join us for these special moments</p>
+                </div>
+                <div class="event-grid">
+                    <div class="card event-card fade-in">
+                        <div class="event-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 2a9 9 0 0 1 9 9v7h-4v-3a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v3H3v-7a9 9 0 0 1 9-9zm6 16v3h-2v-3a4 4 0 0 0-4-4h-2a4 4 0 0 0-4 4v3H6v-3a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6zm-6-12a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>
+                        </div>
+                        <h3>The Ceremony</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                                <span>Saturday, December 20, 2025 — 11:00 AM</span>
+                            </div>
+                            <div class="event-detail">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                                <span>St. Emmanuel Gardens, Nairobi</span>
+                            </div>
+                            <div class="event-detail">
+                                <svg viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 10H3V8h2v4h2V8h2v4h2V8h2v4h2V8h2v4h2V8h2v8z"/></svg>
+                                <span>Formal / Touch of Gold</span>
+                            </div>
+                        </div>
+                        <div class="map-placeholder">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="margin-right: 8px;"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                            Map Location
+                        </div>
+                        <button class="btn btn-outline">Get Directions</button>
+                    </div>
+                    <div class="card event-card fade-in delay-1">
+                        <div class="event-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7h18v-7a9 9 0 0 0-9-9zm6 16h-4v-3a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v3H6v-3a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v3zm-6-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+                        </div>
+                        <h3>Reception & After-Party</h3>
+                        <div class="event-details">
+                            <div class="event-detail">
+                                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                                <span>2:30 PM — Late</span>
+                            </div>
+                            <div class="event-detail">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                                <span>Kileleshwa Pavilion</span>
+                            </div>
+                            <div class="event-detail">
+                                <svg viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 10H3V8h2v4h2V8h2v4h2V8h2v4h2V8h2v4h2V8h2v8z"/></svg>
+                                <span>Cocktail & Party Attire</span>
+                            </div>
+                        </div>
+                        <p class="text-muted mt-2">Bring your dancing shoes 😄</p>
+                        <div class="map-placeholder">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="margin-right: 8px;"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                            Map Location
+                        </div>
+                        <button class="btn btn-outline">Get Directions</button>
+                    </div>
+                </div>
+                <div class="accordion mt-4">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            What to expect
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                        </button>
+                        <div class="accordion-content">
+                            <p>Join us for a celebration of love with delicious food, great music, and wonderful company. The ceremony will be followed by cocktail hour, dinner, and dancing into the night.</p>
+                            <p class="mt-2">Parking is available on-site. While we love little ones, this will be an adults-only celebration to allow all guests to relax and enjoy the evening.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            Food & Drinks
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                        </button>
+                        <div class="accordion-content">
+                            <p>We'll be serving a variety of Kenyan and international cuisine, with options for all dietary preferences. There will be an open bar during cocktail hour and wine service during dinner.</p>
+                            <p class="mt-2">Please indicate any dietary restrictions in your RSVP so we can accommodate your needs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP Section -->
+        <section id="rsvp" class="section" aria-labelledby="rsvp-title">
+            <div class="container">
+                <div class="section-title">
+                    <h2 id="rsvp-title">RSVP</h2>
+                    <p class="text-muted">Tell us you're coming — tuko tayari kuku-host!</p>
+                </div>
+                <form class="rsvp-form card">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Full Name *</label>
+                        <input type="text" id="name" class="form-control" required>
+                        <div class="form-error">Please enter your name</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email *</label>
+                        <input type="email" id="email" class="form-control" required>
+                        <div class="form-error">Please enter a valid email address</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Phone</label>
+                        <input type="tel" id="phone" class="form-control">
+                        <div class="form-hint">Optional — for day-of updates</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Will you attend? *</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="attending" value="yes" required>
+                                <span>Yes, I'll be there!</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="attending" value="no">
+                                <span>Sorry, can't make it</span>
+                            </label>
+                        </div>
+                        <div class="form-error">Please select an option</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests" class="form-label">Number of Guests</label>
+                        <select id="guests" class="form-control">
+                            <option value="0">Just me</option>
+                            <option value="1">+1</option>
+                            <option value="2">+2</option>
+                            <option value="3">+3</option>
+                            <option value="4">+4</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="meal" class="form-label">Meal Preference</label>
+                        <select id="meal" class="form-control">
+                            <option value="">Please select</option>
+                            <option value="beef">Beef</option>
+                            <option value="chicken">Chicken</option>
+                            <option value="vegetarian">Vegetarian</option>
+                            <option value="vegan">Vegan</option>
+                            <option value="halal">Halal</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="dietary" class="form-label">Dietary Notes</label>
+                        <textarea id="dietary" class="form-control" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Submit RSVP</button>
+                    <p class="text-muted mt-3" style="font-size: 0.875rem;">We value your privacy. This demo stores entries locally (no server).</p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Capture Section -->
+        <section id="capture" class="section" aria-labelledby="capture-title">
+            <div class="container">
+                <div class="section-title">
+                    <h2 id="capture-title">Capture Your Moments</h2>
+                    <p class="text-muted">Snap & Share — show us your angle</p>
+                </div>
+                <div class="camera-container card">
+                    <p>Snap your moments — they'll pop into the live gallery. No WhatsApp compression, no stress!</p>
+                    <div class="camera-placeholder">
+                        Camera feed will appear here
+                        <div class="camera-frame">
+                            <svg viewBox="0 0 300 300" width="100%" height="100%" preserveAspectRatio="none">
+                                <path d="M20,20 L280,20 L280,280 L20,280 Z" fill="none" stroke="#D4A373" stroke-width="4" stroke-dasharray="10,5" />
+                                <path d="M50,50 L250,50 L250,250 L50,250 Z" fill="none" stroke="#D4A373" stroke-width="2" />
+                            </svg>
+                        </div>
+                        <div class="camera-monogram">A ♥ Z</div>
+                    </div>
+                    <button class="btn mt-3">Open Camera</button>
+                    <p class="text-muted mt-3" style="font-size: 0.875rem;">Your device might ask for camera permissions. We don't store anything without your consent.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Gallery Section -->
+        <section id="live" class="section" aria-labelledby="live-title">
+            <div class="container">
+                <div class="section-title">
+                    <h2 id="live-title">Live Gallery</h2>
+                    <p class="text-muted">Fresh from your phones. No compression, no stress.</p>
+                </div>
+                <div class="gallery-controls">
+                    <select class="gallery-filter">
+                        <option value="all">All Photos</option>
+                        <option value="today">Today</option>
+                        <option value="favorites">Favorites</option>
+                    </select>
+                    <button class="btn btn-outline" disabled>Download All (ZIP)</button>
+                </div>
+                <div class="masonry-grid" id="guest-gallery">
+                    <!-- Guest photos will be inserted here by JavaScript -->
+                    <div class="masonry-item">
+                        <div class="gallery-img" style="background: linear-gradient(135deg, #A8C1A5 0%, #D4A373 100%); height: 200px;"></div>
+                        <div class="gallery-item-actions">
+                            <button class="like-btn">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></svg>
+                                <span>12</span>
+                            </button>
+                            <button class="report-btn" aria-label="Report photo">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="masonry-item">
+                        <div class="gallery-img" style="background: linear-gradient(135deg, #FDE3E3 0%, #D4A373 100%); height: 250px;"></div>
+                        <div class="gallery-item-actions">
+                            <button class="like-btn">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></svg>
+                                <span>8</span>
+                            </button>
+                            <button class="report-btn" aria-label="Report photo">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="masonry-item">
+                        <div class="gallery-img" style="background: linear-gradient(135deg, #A8C1A5 0%, #FDE3E3 100%); height: 180px;"></div>
+                        <div class="gallery-item-actions">
+                            <button class="like-btn liked">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="#ff6b6b"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54z"/></svg>
+                                <span>23</span>
+                            </button>
+                            <button class="report-btn" aria-label="Report photo">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Professional Gallery Section -->
+        <section id="pro" class="section" aria-labelledby="pro-title">
+            <div class="container">
+                <div class="section-title">
+                    <h2 id="pro-title">Professional Gallery</h2>
+                    <p class="text-muted">Official media by the crew. Premium edits, timeless vibes.</p>
+                </div>
+                <div class="gallery-tabs">
+                    <button class="gallery-tab active">Photos</button>
+                    <button class="gallery-tab">Videos</button>
+                </div>
+                <div class="pro-gallery" id="pro-photos">
+                    <div class="pro-item fade-in">
+                        <div class="pro-img" style="background: linear-gradient(135deg, #A8C1A5 0%, #1a1a24 100%);"></div>
+                        <div class="pro-caption">Ceremony</div>
+                    </div>
+                    <div class="pro-item fade-in delay-1">
+                        <div class="pro-img" style="background: linear-gradient(135deg, #D4A373 0%, #1a1a24 100%);"></div>
+                        <div class="pro-caption">Reception</div>
+                    </div>
+                    <div class="pro-item fade-in delay-2">
+                        <div class="pro-img" style="background: linear-gradient(135deg, #FDE3E3 0%, #1a1a24 100%);"></div>
+                        <div class="pro-caption">After-party</div>
+                    </div>
+                    <div class="pro-item fade-in delay-3">
+                        <div class="pro-img" style="background: linear-gradient(135deg, #A8C1A5 0%, #D4A373 100%);"></div>
+                        <div class="pro-caption">Portraits</div>
+                    </div>
+                </div>
+                <div class="pro-gallery hidden" id="pro-videos">
+                    <div class="pro-item fade-in">
+                        <div class="video-placeholder">
+                            <div class="play-btn">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                        <div class="pro-caption">Ceremony Highlights</div>
+                    </div>
+                    <div class="pro-item fade-in delay-1">
+                        <div class="video-placeholder">
+                            <div class="play-btn">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                        <div class="pro-caption">Reception Entrance</div>
+                    </div>
+                    <div class="pro-item fade-in delay-2">
+                        <div class="video-placeholder">
+                            <div class="play-btn">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                        <div class="pro-caption">First Dance</div>
+                    </div>
+                </div>
+                <p class="text-center text-muted mt-4">Official media by the pro team will appear here. In the real product, we integrate photographer uploads, watermarks, approval workflows, and download controls.</p>
+            </div>
+        </section>
+            <section id="gifts" class="section" aria-labelledby="gifts-title">
+    <div class="container">
+        <div class="section-title">
+            <h2 id="gifts-title">Gifts & Blessings</h2>
+            <p class="text-muted">Your presence is present enough, but if you wish to bless us...</p>
+        </div>
+        <div class="gifts-container">
+            <p class="text-center">We're grateful for your love and support as we start our journey together. If you'd like to contribute to our new beginning, we've set up several convenient options below.</p>
+            
+            <div class="gift-options">
+                <!-- Bank Transfer Option -->
+                <div class="gift-option card bank-option">
+                    <div class="gift-header" onclick="toggleGiftOption(this.parentNode)">
+                        <div class="gift-icon">
+                            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
+                        </div>
+                        <div class="gift-title">
+                            <h3>Bank Transfer</h3>
+                            <p>Direct bank transfer options</p>
+                        </div>
+                        <div class="gift-arrow">
+                            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                        </div>
+                    </div>
+                    
+                    <div class="gift-details">
+                        <div class="bank-details">
+                            <div class="account-option">
+                                <h4>Kenya Commercial Bank</h4>
+                                <div class="account-info">
+                                    <div class="info-row">
+                                        <span class="info-label">Account Name:</span>
+                                        <span class="info-value">Luise & Bella Wedding</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label">Account Number:</span>
+                                        <span class="info-value copyable" onclick="copyToClipboard('1234567890', this)">1234567890</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label">Branch:</span>
+                                        <span class="info-value">Westlands</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label">Currency:</span>
+                                        <span class="info-value">KES</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="account-option">
+                                <h4>Standard Chartered</h4>
+                                <div class="account-info">
+                                    <div class="info-row">
+                                        <span class="info-label">Account Name:</span>
+                                        <span class="info-value">Luise & Bella Wedding</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label">Account Number:</span>
+                                        <span class="info-value copyable" onclick="copyToClipboard('9876543210', this)">9876543210</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label">Branch:</span>
+                                        <span class="info-value">Village Market</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label">Currency:</span>
+                                        <span class="info-value">USD</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mobile Money Option -->
+                <div class="gift-option card mpesa-option">
+                    <div class="gift-header" onclick="toggleGiftOption(this.parentNode)">
+                        <div class="gift-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.05-12h-1.68c-.66 0-1.22.42-1.42 1.01L7.1 15.73c-.18.59.22 1.27.87 1.27h8.46c.65 0 1.05-.68.87-1.27l-1.85-6.01c-.2-.59-.76-1.01-1.42-1.01h-1.68zm-1.53 4.21c-.34.15-.76.15-1.1 0-.55-.24-1.1-.23-1.61.01-.51.24-.82.73-.82 1.26s.31 1.01.82 1.26c.51.24 1.06.25 1.61.01.34-.15.76-.15 1.1 0 .55.24 1.1.23 1.61-.01.51-.24.82-.73.82-1.26s-.31-1.01-.82-1.26c-.51-.24-1.06-.25-1.61-.01z"/></svg>
+                        </div>
+                        <div class="gift-title">
+                            <h3>Mobile Money</h3>
+                            <p>M-Pesa and other mobile options</p>
+                        </div>
+                        <div class="gift-arrow">
+                            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                        </div>
+                    </div>
+                    
+                    <div class="gift-details">
+                        <div class="payment-buttons">
+                            <a href="#" class="payment-btn mpesa">
+                                <svg viewBox="0 0 512 512"><path fill="white" d="M442.5 32c-179.5 0-324.5 145-324.5 324.5V480h72.5v-72.5h72.5v-72.5h72.5v-72.5h72.5V256c0-179.5-145-324.5-324.5-324.5z"/></svg>
+                                Send via M-Pesa
+                            </a>
+                        </div>
+                        
+                        <div class="account-info">
+                            <div class="info-row">
+                                <span class="info-label">Paybill:</span>
+                                <span class="info-value copyable" onclick="copyToClipboard('123456', this)">123456....</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Account:</span>
+                                <span class="info-value copyable" onclick="copyToClipboard('AMANI-ZURI', this)">LUISE-BELLA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cryptocurrency Option -->
+                <div class="gift-option card crypto-option">
+                    <div class="gift-header" onclick="toggleGiftOption(this.parentNode)">
+                        <div class="gift-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.93-12.91l-2.83 2.83c-.39.39-.39 1.02 0 1.41l2.83 2.83c.39.39 1.02.39 1.41 0l2.83-2.83c.39-.39.39-1.02 0-1.41l-2.83-2.83c-.38-.38-1.02-.38-1.41 0zm-1.41 4.24L10.5 12l1.02-1.02 1.02 1.02-1.02 1.02z"/></svg>
+                        </div>
+                        <div class="gift-title">
+                            <h3>Crypto</h3>
+                            <p>Digital currency options</p>
+                        </div>
+                        <div class="gift-arrow">
+                            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                        </div>
+                    </div>
+                    
+                    <div class="gift-details">
+                        <div class="crypto-details">
+                            <div class="crypto-option">
+                                <h4>Bitcoin (BTC)</h4>
+                                <div class="account-info">
+                                    <div class="crypto-address copyable" onclick="copyToClipboard('bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh', this)">
+                                        bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="crypto-option">
+                                <h4>Ethereum (ETH)</h4>
+                                <div class="account-info">
+                                    <div class="crypto-address copyable" onclick="copyToClipboard('0x742d35Cc6634C893292Ce8bB6239C002Ad8e6b59', this)">
+                                        0x742d35Cc6634C893292Ce8bB6239C002Ad8e6b59
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Digital Wallets Option -->
+                <div class="gift-option card wallet-option">
+                    <div class="gift-header" onclick="toggleGiftOption(this.parentNode)">
+                        <div class="gift-icon">
+                            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm-7.5 11h-1v-1h1v1zm0-2h-1V9h1v4zm-1.5 2H10v-1h1v1zm0-2H10V9h1v4zm-.5 2h-1v-1h1v1zm0-2h-1V9h1v4zm6.5 2h-9v-1h9v1zm0-2h-9V9h9v4zm0-4.5h-9v-1h9v1z"/></svg>
+                        </div>
+                        <div class="gift-title">
+                            <h3>Digital Wallets</h3>
+                            <p>PayPal and other options</p>
+                        </div>
+                        <div class="gift-arrow">
+                            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                        </div>
+                    </div>
+                    
+                    <div class="gift-details">
+                        <div class="payment-buttons">
+                            <a href="#" class="payment-btn paypal">
+                                <svg viewBox="0 0 24 24"><path fill="white" d="M7.2 18c-.3 0-.6 0-.9-.1L4 21.7h2.2l1.6-3.6c.1.1.3.1.4.1.3 0 .6 0 .8-.1l3-7.3h-2.5l-2.3 6.3zm12.6-5.6c-.2-.6-.7-1-1.3-1-.7 0-1.2.4-1.4 1l-2.5 6.3h2.5l.3-.9h2.2l.2.9H22l-2.2-6.3zm-1.1 3.7l.6-1.8.6 1.8h-1.2zm-4.5-3.7c-.2-.6-.7-1-1.3-1-.7 0-1.2.4-1.4 1l-2.5 6.3h2.5l.3-.9h2.2l.2.9h2.2l-2.2-6.3zm-1.1 3.7l.6-1.8.6 1.8h-1.2zM12.8 5c-1.6 0-2.9 1.3-2.9 2.9s1.3 2.9 2.9 2.9 2.9-1.3 2.9-2.9S14.4 5 12.8 5z"/></svg>
+                                Send via PayPal
+                            </a>
+                        </div>
+                        
+                        <div class="account-info">
+                            <div class="info-row">
+                                <span class="info-label">PayPal:</span>
+                                <span class="info-value copyable" onclick="copyToClipboard('gifts@amani-zuri.com', this)">gifts@Luise-Bella.com</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="gift-note">
+                <p>Asante sana for your generosity! No pressure at all — your presence is the greatest gift. 💍</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Gifts Section Styles */
+    .gifts-container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .gift-options {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+    
+    .gift-option {
+        background-color: var(--card-bg);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        transition: var(--transition);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .theme-light .gift-option {
+        border-color: rgba(0, 0, 0, 0.1);
+    }
+    
+    .gift-header {
+        display: flex;
+        align-items: center;
+        padding: 1.25rem;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+    
+    .gift-header:hover {
+        background-color: rgba(255, 255, 255, 0.05);
+    }
+    
+    .theme-light .gift-header:hover {
+        background-color: rgba(0, 0, 0, 0.03);
+    }
+    
+    .gift-icon {
+        width: 48px;
+        height: 48px;
+        margin-right: 1rem;
+        background-color: rgba(212, 163, 115, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    
+    .bank-option .gift-icon {
+        background-color: rgba(212, 163, 115, 0.15);
+    }
+    
+    .mpesa-option .gift-icon {
+        background-color: rgba(0, 166, 80, 0.15);
+    }
+    
+    .crypto-option .gift-icon {
+        background-color: rgba(120, 120, 120, 0.15);
+    }
+    
+    .wallet-option .gift-icon {
+        background-color: rgba(0, 112, 186, 0.15);
+    }
+    
+    .gift-icon svg {
+        width: 24px;
+        height: 24px;
+        fill: var(--primary);
+    }
+    
+    .gift-title {
+        flex-grow: 1;
+    }
+    
+    .gift-title h3 {
+        margin-bottom: 0.25rem;
+        font-size: 1.1rem;
+    }
+    
+    .gift-title p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--muted);
+    }
+    
+    .gift-arrow {
+        transition: transform 0.3s ease;
+    }
+    
+    .gift-option.active .gift-arrow {
+        transform: rotate(180deg);
+    }
+    
+    .gift-arrow svg {
+        width: 20px;
+        height: 20px;
+        fill: var(--muted);
+    }
+    
+    .gift-details {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease;
+    }
+    
+    .gift-option.active .gift-details {
+        max-height: 1000px;
+    }
+    
+    .gift-details-content {
+        padding: 0 1.25rem 1.25rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .theme-light .gift-details-content {
+        border-top-color: rgba(0, 0, 0, 0.1);
+    }
+    
+    .account-option, .crypto-option {
+        margin-bottom: 1.5rem;
+    }
+    
+    .account-option:last-child, .crypto-option:last-child {
+        margin-bottom: 0;
+    }
+    
+    .account-option h4, .crypto-option h4 {
+        margin-bottom: 0.75rem;
+        font-size: 1rem;
+        color: var(--primary);
+    }
+    
+    .account-info {
+        background-color: rgba(255, 255, 255, 0.05);
+        border-radius: var(--border-radius);
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .theme-light .account-info {
+        background-color: rgba(0, 0, 0, 0.03);
+    }
+    
+    .info-row {
+        display: flex;
+        margin-bottom: 0.5rem;
+        align-items: center;
+    }
+    
+    .info-row:last-child {
+        margin-bottom: 0;
+    }
+    
+    .info-label {
+        font-weight: 600;
+        min-width: 120px;
+        color: var(--muted);
+    }
+    
+    .info-value {
+        flex-grow: 1;
+        word-break: break-all;
+    }
+    
+    .copyable {
+        cursor: pointer;
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        background-color: rgba(212, 163, 115, 0.1);
+        transition: var(--transition);
+    }
+    
+    .copyable:hover {
+        background-color: rgba(212, 163, 115, 0.2);
+    }
+    
+    .crypto-address {
+        font-family: monospace;
+        font-size: 0.9rem;
+        padding: 0.75rem;
+        background-color: rgba(255, 255, 255, 0.05);
+        border-radius: var(--border-radius);
+        word-break: break-all;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+    
+    .crypto-address:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .theme-light .crypto-address {
+        background-color: rgba(0, 0, 0, 0.03);
+    }
+    
+    .theme-light .crypto-address:hover {
+        background-color: rgba(0, 0, 0, 0.06);
+    }
+    
+    .payment-buttons {
+        margin-bottom: 1.5rem;
+    }
+    
+    .payment-btn {
+        padding: 0.75rem 1.5rem;
+        border-radius: var(--border-radius);
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+    }
+    
+    .payment-btn.mpesa {
+        background-color: #00A650;
+        color: white;
+    }
+    
+    .payment-btn.paypal {
+        background-color: #0070BA;
+        color: white;
+    }
+    
+    .payment-btn svg {
+        width: 18px;
+        height: 18px;
+        margin-right: 0.5rem;
+    }
+    
+    .payment-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    .gift-note {
+        text-align: center;
+        margin-top: 2rem;
+        font-style: italic;
+        color: var(--muted);
+        padding: 1rem;
+        background-color: rgba(212, 163, 115, 0.1);
+        border-radius: var(--border-radius);
+    }
+    
+    /* Toast notification */
+    .copy-toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background-color: var(--success);
+        color: white;
+        padding: 12px 18px;
+        border-radius: var(--border-radius);
+        box-shadow: 0 4px 12px var(--shadow);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        animation: toastIn 0.3s ease, toastOut 0.3s ease 2.7s forwards;
+    }
+    
+    .copy-toast svg {
+        width: 20px;
+        height: 20px;
+        margin-right: 8px;
+        fill: white;
+    }
+    
+    @keyframes toastIn {
+        from { transform: translateY(100px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+    
+    @keyframes toastOut {
+        from { transform: translateY(0); opacity: 1; }
+        to { transform: translateY(100px); opacity: 0; }
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .gift-header {
+            padding: 1rem;
+        }
+        
+        .gift-details-content {
+            padding: 0 1rem 1rem;
+        }
+        
+        .info-row {
+            flex-direction: column;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+        
+        .info-label {
+            margin-bottom: 0.25rem;
+            min-width: auto;
+        }
+        
+        .payment-btn {
+            width: 100%;
+            text-align: center;
+        }
+        
+        .crypto-address {
+            font-size: 0.8rem;
+        }
+    }
+</style>
+
+<script>
+    // Gift section functionality
+    function toggleGiftOption(element) {
+        // If the clicked element is already active, close it
+        if (element.classList.contains('active')) {
+            element.classList.remove('active');
+            return;
+        }
+        
+        // Close all other gift options
+        document.querySelectorAll('.gift-option').forEach(option => {
+            option.classList.remove('active');
+        });
+        
+        // Open the clicked option
+        element.classList.add('active');
+    }
+    
+    function copyToClipboard(text, element) {
+        navigator.clipboard.writeText(text).then(() => {
+            // Visual feedback for the copied element
+            if (element) {
+                const originalBg = element.style.backgroundColor;
+                element.style.backgroundColor = 'var(--success)';
+                element.style.color = 'white';
+                
+                setTimeout(() => {
+                    element.style.backgroundColor = originalBg;
+                    element.style.color = '';
+                }, 1000);
+            }
+            
+            // Show success message
+            showCopyToast('Copied to clipboard!');
+        }).catch(err => {
+            console.error('Failed to copy: ', err);
+            showCopyToast('Failed to copy. Please try again.', true);
+        });
+    }
+    
+    function showCopyToast(message, isError = false) {
+        // Remove any existing toasts
+        const existingToasts = document.querySelectorAll('.copy-toast');
+        existingToasts.forEach(toast => toast.remove());
+        
+        // Create new toast
+        const toast = document.createElement('div');
+        toast.className = `copy-toast ${isError ? 'error' : ''}`;
+        toast.innerHTML = `
+            <svg viewBox="0 0 24 24">
+                <path d="${isError ? 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z' : 'M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z'}"/>
+            </svg>
+            <span>${message}</span>
+        `;
+        
+        if (isError) {
+            toast.style.backgroundColor = 'var(--danger)';
+        }
+        
+        document.body.appendChild(toast);
+        
+        // Remove toast after animation completes
+        setTimeout(() => {
+            if (toast.parentNode) {
+                toast.parentNode.removeChild(toast);
+            }
+        }, 3000);
+    }
+    
+    // Add event listeners for gift options
+    document.addEventListener('DOMContentLoaded', function() {
+        // Make gift options accessible with keyboard
+        document.querySelectorAll('.gift-header').forEach(header => {
+            header.setAttribute('tabindex', '0');
+            header.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleGiftOption(this.parentNode);
+                }
+            });
+        });
+    });
+</script>
+        <!-- Wishes Section -->
+        <section id="wishes" class="section" aria-labelledby="wishes-title">
+            <div class="container">
+                <div class="section-title">
+                    <h2 id="wishes-title">Guest Wishes</h2>
+                    <p class="text-muted">Drop your blessings, love notes, and inside jokes</p>
+                </div>
+                <form class="wishes-form card">
+                    <div class="form-group">
+                        <label for="wish-name" class="form-label">Your Name</label>
+                        <input type="text" id="wish-name" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="wish-message" class="form-label">Your Message</label>
+                        <textarea id="wish-message" class="form-control" rows="3" required></textarea>
+                        <div class="form-error">Please enter a message</div>
+                    </div>
+                    <button type="submit" class="btn">Leave a Wish</button>
+                </form>
+                <div class="wishes-sort">
+                    <button class="btn btn-outline active">Latest</button>
+                    <button class="btn btn-outline">Most Reacted</button>
+                </div>
+                <div class="wishes-grid" id="wishes-container">
+                    <div class="wish-card card fade-in">
+                        <div class="wish-header">
+                            <span class="wish-name">Sarah K.</span>
+                            <span class="wish-time">2 hours ago</span>
+                        </div>
+                        <p class="wish-message">Cheers to new beginnings — baraka tele! So happy for you both.</p>
+                        <div class="wish-reactions">
+                            <button class="reaction-btn">
+                                <span>🎉</span>
+                                <span>3</span>
+                            </button>
+                            <button class="reaction-btn">
+                                <span>❤️</span>
+                                <span>5</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="wish-card card fade-in delay-1">
+                        <div class="wish-header">
+                            <span class="wish-name">Michael M.</span>
+                            <span class="wish-time">5 hours ago</span>
+                        </div>
+                        <p class="wish-message">May joy follow you both always. Wishing you a lifetime of happiness together!</p>
+                        <div class="wish-reactions">
+                            <button class="reaction-btn">
+                                <span>💍</span>
+                                <span>2</span>
+                            </button>
+                            <button class="reaction-btn">
+                                <span>🥂</span>
+                                <span>4</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="wish-card card fade-in delay-2">
+                        <div class="wish-header">
+                            <span class="wish-name">Jamila W.</span>
+                            <span class="wish-time">1 day ago</span>
+                        </div>
+                        <p class="wish-message">Hii love ni fire 🔥 — keep it glowing. Can't wait to celebrate with you!</p>
+                        <div class="wish-reactions">
+                            <button class="reaction-btn">
+                                <span>❤️</span>
+                                <span>8</span>
+                            </button>
+                            <button class="reaction-btn">
+                                <span>🎉</span>
+                                <span>6</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About & Trust Section -->
+        <section id="about" class="section" aria-labelledby="about-title">
+            <div class="container">
+                <div class="section-title">
+                    <h2 id="about-title">About & Trust</h2>
+                    <p class="text-muted">We protect your memories and privacy</p>
+                </div>
+                <div class="trust-grid">
+                    <div class="trust-card card text-center">
+                        <div class="trust-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+                        </div>
+                        <h3>Private Links</h3>
+                        <p>Each event gets a unique, private link that can be revoked at any time.</p>
+                    </div>
+                    <div class="trust-card card text-center">
+                        <div class="trust-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM8.9 6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2H8.9V6z"/></svg>
+                        </div>
+                        <h3>Approval Workflows</h3>
+                        <p>All uploads are reviewed before going public to ensure quality and appropriateness.</p>
+                    </div>
+                    <div class="trust-card card text-center">
+                        <div class="trust-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.05-12.91l-4.5 4.5 1.41 1.41 3.09-3.09 3.09 3.09 1.41-1.41-4.5-4.5z"/></svg>
+                        </div>
+                        <h3>Time-Limited Access</h3>
+                        <p>Media is available for a set period, then archived for the couple's private collection.</p>
+                    </div>
+                </div>
+                <div class="accordion mt-4">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            Who can view the gallery?
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                        </button>
+                        <div class="accordion-content">
+                            <p>Only guests with the private link. In production, we enforce authenticated access per event to ensure privacy and security.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            Can I download originals?
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                        </button>
+                        <div class="accordion-content">
+                            <p>Official photos are delivered to the couple. Guests can download approved versions during the access window with appropriate watermarks.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            How long are photos available?
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                        </button>
+                        <div class="accordion-content">
+                            <p>Typically 1 year for curation, then archived. The couple will have permanent access to all media through their private archive.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form card mt-4">
+                    <h3 class="text-center">Contact Us</h3>
+                    <div class="form-group">
+                        <label for="contact-name" class="form-label">Your Name</label>
+                        <input type="text" id="contact-name" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email" class="form-label">Your Email</label>
+                        <input type="email" id="contact-email" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message" class="form-label">Message</label>
+                        <textarea id="contact-message" class="form-control" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Send Message</button>
+                </div>
+                <p class="text-center text-muted mt-4">This is a demo—no server or cloud. In production, we use secure cloud storage, signed URLs, device permissions, revocable guest links, and event-scoped access.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="TikTok">
+                        <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="YouTube">
+                        <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    </a>
+                </div>
+                <p class="copyright">© 2025 Amani & Zuri Wedding. All rights reserved.</p>
+                <p class="copyright" style="font-size: 0.75rem; margin-top: 0.5rem;">This is a demo. No real storage or backend here.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div class="modal-backdrop" id="lightbox">
+        <div class="modal">
+            <button class="modal-close" aria-label="Close lightbox">
+                <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            </button>
+            <button class="lightbox-nav lightbox-prev" aria-label="Previous image">
+                <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+            </button>
+            <button class="lightbox-nav lightbox-next" aria-label="Next image">
+                <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </button>
+            <div class="modal-content">
+                <img src="" alt="" class="lightbox-image">
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Admin Panel -->
+    <button class="admin-toggle" id="admin-toggle" aria-label="Admin panel">
+        <svg viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+    </button>
+    <div class="admin-panel" id="admin-panel">
+        <h3 class="admin-title">Demo Controls</h3>
+        <div class="admin-actions">
+            <button class="admin-btn" id="seed-data">Seed Sample Data</button>
+            <button class="admin-btn" id="clear-data">Clear All Demo Data</button>
+            <button class="admin-btn" id="toggle-blur">Toggle Pro Watermark Blur</button>
+            <button class="admin-btn" id="toggle-motion">Toggle Reduced Motion</button>
+        </div>
+    </div>
+
+    <script>
+        // Data Models
+        let rsvps = JSON.parse(localStorage.getItem('rsvps')) || [];
+        let guestPhotos = JSON.parse(localStorage.getItem('guestPhotos')) || [];
+        let wishes = JSON.parse(localStorage.getItem('wishes')) || [];
+        
+        // DOM Elements
+        const themeToggle = document.querySelector('.theme-toggle');
+        const body = document.body;
+        const mobileNav = document.querySelector('.mobile-nav');
+        const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+        const rsvpForm = document.querySelector('.rsvp-form');
+        const wishesForm = document.querySelector('.wishes-form');
+        const contactForm = document.querySelector('.contact-form');
+        const galleryTabs = document.querySelectorAll('.gallery-tab');
+        const proPhotos = document.getElementById('pro-photos');
+        const proVideos = document.getElementById('pro-videos');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.querySelector('.lightbox-image');
+        const lightboxPrev = document.querySelector('.lightbox-prev');
+        const lightboxNext = document.querySelector('.lightbox-next');
+        const lightboxClose = document.querySelector('.modal-close');
+        const toastContainer = document.getElementById('toast-container');
+        const adminToggle = document.getElementById('admin-toggle');
+        const adminPanel = document.getElementById('admin-panel');
+        const seedDataBtn = document.getElementById('seed-data');
+        const clearDataBtn = document.getElementById('clear-data');
+        const toggleBlurBtn = document.getElementById('toggle-blur');
+        const toggleMotionBtn = document.getElementById('toggle-motion');
+        const likeButtons = document.querySelectorAll('.like-btn');
+        const reportButtons = document.querySelectorAll('.report-btn');
+        const countdownDays = document.getElementById('days');
+        const countdownHours = document.getElementById('hours');
+        const countdownMinutes = document.getElementById('minutes');
+        const countdownSeconds = document.getElementById('seconds');
+        
+        // Camera Elements
+        const cameraPlaceholder = document.querySelector('.camera-placeholder');
+        const openCameraBtn = document.querySelector('#capture .btn');
+        let videoStream = null;
+        let videoElement = null;
+        let canvasElement = null;
+        let currentFilter = 'normal';
+        const filters = {
+            normal: '',
+            warm: 'sepia(0.5) hue-rotate(-20deg) saturate(1.2)',
+            cool: 'hue-rotate(30deg) saturate(0.8) brightness(1.1)',
+            vintage: 'sepia(0.7) contrast(1.2) brightness(0.9)',
+            bw: 'grayscale(1) contrast(1.2)'
+        };
+
+        // Theme Toggle
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            body.classList.toggle('theme-light', savedTheme === 'light');
+            updateThemeIcon(savedTheme);
+        }
+
+        function updateThemeIcon(theme) {
+            const moonIcon = document.querySelector('.moon-icon');
+            const sunIcon = document.querySelector('.sun-icon');
+            
+            if (theme === 'dark') {
+                moonIcon.classList.remove('hidden');
+                sunIcon.classList.add('hidden');
+            } else {
+                moonIcon.classList.add('hidden');
+                sunIcon.classList.remove('hidden');
+            }
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const isLight = body.classList.toggle('theme-light');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+            updateThemeIcon(isLight ? 'light' : 'dark');
+        });
+
+        // Navigation
+        function updateActiveNav() {
+            const scrollPosition = window.scrollY;
+            
+            document.querySelectorAll('section').forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionBottom = sectionTop + section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Accordion
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const item = header.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+
+        // Camera Functions
+        function initCamera() {
+            // Create video element
+            videoElement = document.createElement('video');
+            videoElement.setAttribute('autoplay', '');
+            videoElement.setAttribute('playsinline', '');
+            videoElement.style.width = '100%';
+            videoElement.style.height = '100%';
+            videoElement.style.objectFit = 'cover';
+            videoElement.style.borderRadius = 'var(--border-radius)';
+            
+            // Create canvas element
+            canvasElement = document.createElement('canvas');
+            canvasElement.style.display = 'none';
+            
+            // Create camera controls
+            const controlsDiv = document.createElement('div');
+            controlsDiv.style.position = 'absolute';
+            controlsDiv.style.bottom = '1rem';
+            controlsDiv.style.left = '0';
+            controlsDiv.style.width = '100%';
+            controlsDiv.style.display = 'flex';
+            controlsDiv.style.justifyContent = 'center';
+            controlsDiv.style.gap = '1rem';
+            controlsDiv.style.zIndex = '10';
+            
+            // Create filter selector
+            const filterSelect = document.createElement('select');
+            filterSelect.style.padding = '0.5rem';
+            filterSelect.style.borderRadius = 'var(--border-radius)';
+            filterSelect.style.backgroundColor = 'var(--card-bg)';
+            filterSelect.style.color = 'var(--text)';
+            filterSelect.style.border = '1px solid rgba(255, 255, 255, 0.1)';
+            
+            for (const [key, value] of Object.entries(filters)) {
+                const option = document.createElement('option');
+                option.value = key;
+                option.textContent = key.charAt(0).toUpperCase() + key.slice(1);
+                filterSelect.appendChild(option);
+            }
+            
+            filterSelect.value = currentFilter;
+            filterSelect.addEventListener('change', (e) => {
+                currentFilter = e.target.value;
+                videoElement.style.filter = filters[currentFilter];
+            });
+            
+            // Create capture button
+            const captureBtn = document.createElement('button');
+            captureBtn.textContent = 'Snap & Share';
+            captureBtn.className = 'btn';
+            captureBtn.addEventListener('click', capturePhoto);
+            
+            // Create close button
+            const closeBtn = document.createElement('button');
+            closeBtn.textContent = 'Close Camera';
+            closeBtn.className = 'btn btn-outline';
+            closeBtn.addEventListener('click', closeCamera);
+            
+            controlsDiv.appendChild(filterSelect);
+            controlsDiv.appendChild(captureBtn);
+            controlsDiv.appendChild(closeBtn);
+            
+            // Replace placeholder with camera elements
+            cameraPlaceholder.innerHTML = '';
+            cameraPlaceholder.appendChild(videoElement);
+            cameraPlaceholder.appendChild(canvasElement);
+            cameraPlaceholder.appendChild(controlsDiv);
+            
+            // Request camera access
+            navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+                .then(stream => {
+                    videoStream = stream;
+                    videoElement.srcObject = stream;
+                    videoElement.style.filter = filters[currentFilter];
+                })
+                .catch(err => {
+                    console.error('Error accessing camera:', err);
+                    cameraPlaceholder.innerHTML = `
+                        <div style="text-align: center; padding: 2rem;">
+                            <p>Camera access denied or not available.</p>
+                            <p>You can still view and like photos in the gallery.</p>
+                            <button class="btn mt-2" onclick="closeCamera()">OK</button>
+                        </div>
+                    `;
+                });
+        }
+
+        function closeCamera() {
+            if (videoStream) {
+                videoStream.getTracks().forEach(track => track.stop());
+                videoStream = null;
+            }
+            
+            // Reset to placeholder
+            cameraPlaceholder.innerHTML = 'Camera feed will appear here';
+            cameraPlaceholder.appendChild(document.querySelector('.camera-frame').cloneNode(true));
+            cameraPlaceholder.appendChild(document.querySelector('.camera-monogram').cloneNode(true));
+            
+            // Reset button text
+            openCameraBtn.textContent = 'Open Camera';
+            openCameraBtn.removeEventListener('click', closeCamera);
+            openCameraBtn.addEventListener('click', initCamera);
+        }
+
+        function capturePhoto() {
+            if (!videoElement || !canvasElement) return;
+            
+            // Set canvas dimensions to match video
+            canvasElement.width = videoElement.videoWidth;
+            canvasElement.height = videoElement.videoHeight;
+            
+            // Draw current video frame to canvas
+            const ctx = canvasElement.getContext('2d');
+            ctx.filter = filters[currentFilter];
+            ctx.drawImage(videoElement, 0, 0, canvasElement.width, canvasElement.height);
+            
+            // Create flash effect
+            const flash = document.createElement('div');
+            flash.style.position = 'absolute';
+            flash.style.top = '0';
+            flash.style.left = '0';
+            flash.style.width = '100%';
+            flash.style.height = '100%';
+            flash.style.backgroundColor = 'white';
+            flash.style.opacity = '0';
+            flash.style.transition = 'opacity 0.3s';
+            cameraPlaceholder.appendChild(flash);
+            
+            // Animate flash
+            setTimeout(() => {
+                flash.style.opacity = '0.8';
+                setTimeout(() => {
+                    flash.style.opacity = '0';
+                    setTimeout(() => {
+                        flash.remove();
+                    }, 300);
+                }, 100);
+            }, 10);
+            
+            // Play shutter sound
+            playShutterSound();
+            
+            // Show success message
+            showToast('🔥 Poa sana! Your moment is live.', 'success');
+            
+            // For demo purposes, we won't actually save the photo
+            // In a real implementation, you would save the canvas data
+            console.log('Photo captured with filter:', currentFilter);
+        }
+
+        function playShutterSound() {
+            // Create a simple beep sound using Web Audio API
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = 1000;
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.2);
+            } catch (e) {
+                console.log('Web Audio API not supported');
+            }
+        }
+
+        openCameraBtn.addEventListener('click', initCamera);
+
+        // Forms
+        rsvpForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Simple validation
+            let isValid = true;
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const attendingInputs = document.querySelectorAll('input[name="attending"]');
+            
+            if (!nameInput.value.trim()) {
+                nameInput.classList.add('error');
+                isValid = false;
+            } else {
+                nameInput.classList.remove('error');
+            }
+            
+            if (!emailInput.value.trim() || !emailInput.value.includes('@')) {
+                emailInput.classList.add('error');
+                isValid = false;
+            } else {
+                emailInput.classList.remove('error');
+            }
+            
+            let attendingSelected = false;
+            attendingInputs.forEach(input => {
+                if (input.checked) attendingSelected = true;
+            });
+            
+            if (!attendingSelected) {
+                document.querySelector('.radio-group').style.outline = '2px solid var(--danger)';
+                isValid = false;
+            } else {
+                document.querySelector('.radio-group').style.outline = 'none';
+            }
+            
+            if (!isValid) return;
+            
+            // Save RSVP
+            const rsvp = {
+                id: Date.now(),
+                name: nameInput.value,
+                email: emailInput.value,
+                phone: document.getElementById('phone').value,
+                attending: document.querySelector('input[name="attending"]:checked').value,
+                guests: document.getElementById('guests').value,
+                meal: document.getElementById('meal').value,
+                notes: document.getElementById('dietary').value,
+                createdAt: new Date().toISOString()
+            };
+            
+            rsvps.push(rsvp);
+            localStorage.setItem('rsvps', JSON.stringify(rsvps));
+            
+            // Show success
+            showToast('Asante! RSVP received — see you there.', 'success');
+            
+            // Confetti animation
+            createConfetti();
+            
+            // Reset form
+            rsvpForm.reset();
+        });
+
+        wishesForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const nameInput = document.getElementById('wish-name');
+            const messageInput = document.getElementById('wish-message');
+            
+            if (!messageInput.value.trim()) {
+                messageInput.classList.add('error');
+                return;
+            }
+            
+            messageInput.classList.remove('error');
+            
+            const wish = {
+                id: Date.now(),
+                name: nameInput.value || 'Anonymous',
+                message: messageInput.value,
+                reactions: { heart: 0, ring: 0, cheers: 0, love: 0 },
+                createdAt: new Date().toISOString()
+            };
+            
+            wishes.push(wish);
+            localStorage.setItem('wishes', JSON.stringify(wishes));
+            
+            // Render new wish
+            renderWish(wish);
+            
+            showToast('Thanks for your wish!', 'success');
+            
+            // Reset form
+            wishesForm.reset();
+        });
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('Message sent! We\'ll get back to you soon.', 'success');
+            contactForm.reset();
+        });
+
+        // Gallery Tabs
+        galleryTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                galleryTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                if (tab.textContent === 'Photos') {
+                    proPhotos.classList.remove('hidden');
+                    proVideos.classList.add('hidden');
+                } else {
+                    proPhotos.classList.add('hidden');
+                    proVideos.classList.remove('hidden');
+                }
+            });
+        });
+
+        // Lightbox
+        function initLightbox() {
+            const galleryItems = document.querySelectorAll('.masonry-item');
+            
+            galleryItems.forEach((item, index) => {
+                item.addEventListener('click', () => {
+                    openLightbox(index);
+                });
+            });
+            
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    closeLightbox();
+                }
+            });
+            
+            lightboxClose.addEventListener('click', closeLightbox);
+            
+            document.addEventListener('keydown', (e) => {
+                if (lightbox.classList.contains('active')) {
+                    if (e.key === 'Escape') closeLightbox();
+                    if (e.key === 'ArrowLeft') navigateLightbox('prev');
+                    if (e.key === 'ArrowRight') navigateLightbox('next');
+                }
+            });
+            
+            lightboxPrev.addEventListener('click', () => navigateLightbox('prev'));
+            lightboxNext.addEventListener('click', () => navigateLightbox('next'));
+        }
+
+        function openLightbox(index) {
+            // For demo purposes, we'll just show a placeholder
+            lightboxImage.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23D4A373'/%3E%3Ctext x='400' y='300' font-family='Arial' font-size='24' fill='white' text-anchor='middle'%3EGuest Photo%3C/text%3E%3C/svg%3E";
+            lightboxImage.alt = "Guest photo";
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function navigateLightbox(direction) {
+            // Demo implementation - in a real scenario, you'd cycle through images
+            console.log(`Navigating ${direction} in lightbox`);
+        }
+
+        // Toast Notifications
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <div class="toast-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="${type === 'success' ? 'M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z' : 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z'}"/>
+                    </svg>
+                </div>
+                <div class="toast-message">${message}</div>
+                <button class="toast-close">
+                    <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                </button>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            // Trigger animation
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 10);
+            
+            // Add close event
+            toast.querySelector('.toast-close').addEventListener('click', () => {
+                hideToast(toast);
+            });
+            
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+                hideToast(toast);
+            }, 5000);
+        }
+
+        function hideToast(toast) {
+            toast.classList.remove('show');
+            setTimeout(() => {
+                toast.remove();
+            }, 300);
+        }
+
+        // Admin Panel
+        adminToggle.addEventListener('click', () => {
+            adminPanel.classList.toggle('active');
+        });
+
+        seedDataBtn.addEventListener('click', () => {
+            // Seed sample data
+            const sampleRSVPs = [
+                {
+                    id: 1,
+                    name: 'Sarah Kamau',
+                    email: 'sarah.k@example.com',
+                    phone: '+254712345678',
+                    attending: 'yes',
+                    guests: '1',
+                    meal: 'chicken',
+                    notes: 'No dairy please',
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 2,
+                    name: 'Michael Otieno',
+                    email: 'michael.o@example.com',
+                    phone: '+254723456789',
+                    attending: 'yes',
+                    guests: '0',
+                    meal: 'beef',
+                    notes: '',
+                    createdAt: new Date().toISOString()
+                }
+            ];
+            
+            const sampleWishes = [
+                {
+                    id: 1,
+                    name: 'Jamila Wanjiku',
+                    message: 'Hii love ni fire 🔥 — keep it glowing!',
+                    reactions: { heart: 8, ring: 2, cheers: 5, love: 3 },
+                    createdAt: new Date(Date.now() - 86400000).toISOString()
+                },
+                {
+                    id: 2,
+                    name: 'Benard Kimani',
+                    message: 'Cheers to a lifetime of happiness together!',
+                    reactions: { heart: 5, ring: 1, cheers: 7, love: 2 },
+                    createdAt: new Date(Date.now() - 172800000).toISOString()
+                }
+            ];
+            
+            rsvps = [...rsvps, ...sampleRSVPs];
+            wishes = [...wishes, ...sampleWishes];
+            
+            localStorage.setItem('rsvps', JSON.stringify(rsvps));
+            localStorage.setItem('wishes', JSON.stringify(wishes));
+            
+            showToast('Sample data seeded successfully!', 'success');
+        });
+
+        clearDataBtn.addEventListener('click', () => {
+            if (confirm('Are you sure you want to clear all demo data?')) {
+                localStorage.clear();
+                rsvps = [];
+                guestPhotos = [];
+                wishes = [];
+                showToast('All demo data cleared.', 'success');
+            }
+        });
+
+        toggleBlurBtn.addEventListener('click', () => {
+            const proItems = document.querySelectorAll('.pro-item');
+            proItems.forEach(item => {
+                item.classList.toggle('blurred');
+            });
+            showToast('Pro watermark blur toggled.', 'success');
+        });
+
+        toggleMotionBtn.addEventListener('click', () => {
+            document.documentElement.style.setProperty('--transition', 'none');
+            document.body.classList.add('reduce-motion');
+            showToast('Reduced motion enabled.', 'success');
+        });
+
+        // Like & Report Buttons
+        likeButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                btn.classList.toggle('liked');
+                
+                const count = btn.querySelector('span');
+                if (btn.classList.contains('liked')) {
+                    count.textContent = parseInt(count.textContent) + 1;
+                } else {
+                    count.textContent = parseInt(count.textContent) - 1;
+                }
+            });
+        });
+
+        reportButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                showToast('Thanks — moderation team will review.', 'success');
+            });
+        });
+
+        // Countdown Timer
+        function updateCountdown() {
+            const targetDate = new Date('2025-12-20T11:00:00+03:00');
+            const now = new Date();
+            const difference = targetDate - now;
+            
+            if (difference <= 0) {
+                document.querySelector('.countdown-ribbon').innerHTML = '<div>Happily Ever After — We Did It!</div>';
+                return;
+            }
+            
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+            
+            countdownDays.textContent = days.toString().padStart(2, '0');
+            countdownHours.textContent = hours.toString().padStart(2, '0');
+            countdownMinutes.textContent = minutes.toString().padStart(2, '0');
+            countdownSeconds.textContent = seconds.toString().padStart(2, '0');
+        }
+
+        // Render Functions
+        function renderWish(wish) {
+            const wishesContainer = document.getElementById('wishes-container');
+            const wishElement = document.createElement('div');
+            wishElement.className = 'wish-card card fade-in';
+            wishElement.innerHTML = `
+                <div class="wish-header">
+                    <span class="wish-name">${wish.name}</span>
+                    <span class="wish-time">Just now</span>
+                </div>
+                <p class="wish-message">${wish.message}</p>
+                <div class="wish-reactions">
+                    <button class="reaction-btn">
+                        <span>🎉</span>
+                        <span>0</span>
+                    </button>
+                    <button class="reaction-btn">
+                        <span>💍</span>
+                        <span>0</span>
+                    </button>
+                    <button class="reaction-btn">
+                        <span>🥂</span>
+                        <span>0</span>
+                    </button>
+                    <button class="reaction-btn">
+                        <span>❤️</span>
+                        <span>0</span>
+                    </button>
+                </div>
+            `;
+            wishesContainer.prepend(wishElement);
+        }
+
+        // Confetti Animation
+        function createConfetti() {
+            const confettiCount = 150;
+            const container = document.createElement('div');
+            container.style.position = 'fixed';
+            container.style.top = '0';
+            container.style.left = '0';
+            container.style.width = '100%';
+            container.style.height = '100%';
+            container.style.pointerEvents = 'none';
+            container.style.zIndex = '1000';
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'absolute';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = [
+                    '#D4A373', '#A8C1A5', '#FDE3E3', '#ffffff'
+                ][Math.floor(Math.random() * 4)];
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.top = `${-10 - Math.random() * 20}%`;
+                confetti.style.opacity = '0';
+                
+                container.appendChild(confetti);
+                
+                const animation = confetti.animate([
+                    { 
+                        transform: 'translateY(0) rotate(0deg)',
+                        opacity: 1
+                    },
+                    { 
+                        transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`,
+                        opacity: 0
+                    }
+                ], {
+                    duration: 1000 + Math.random() * 2000,
+                    easing: 'cubic-bezier(0.1, 0.8, 0.3, 1)'
+                });
+                
+                animation.onfinish = () => {
+                    confetti.remove();
+                };
+            }
+            
+            document.body.appendChild(container);
+            
+            setTimeout(() => {
+                container.remove();
+            }, 3000);
+        }
+
+        // Intersection Observer for animations
+        function initIntersectionObserver() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.card, .section-title').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Initialize everything
+        function init() {
+            initTheme();
+            initSmoothScroll();
+            initIntersectionObserver();
+            initLightbox();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            
+            // Scroll event listener for active nav
+            window.addEventListener('scroll', updateActiveNav);
+            updateActiveNav(); // Initial call
+        }
+
+        // Run initialization when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
